@@ -5,6 +5,7 @@ import 'package:my_vocab/pages/generator_page.dart';
 import 'package:my_vocab/pages/home_page.dart';
 import 'package:provider/provider.dart';
 import '../models/app_state.dart';
+import '../widgets/guess_field.dart';
 
 class BasePage extends StatefulWidget {
   const BasePage({super.key});
@@ -29,7 +30,7 @@ class _BasePageState extends State<BasePage> {
     var maxScore = appState.maxScore;
 
     return Scaffold(
-
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(
           "Play & Learn",

@@ -11,43 +11,44 @@ class FavoritePage extends StatelessWidget {
     if (appState.favorites.isEmpty) {
       return Center(child: Text('<--- Empty --->'));
     }
-    return ListView(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Text('You have ${appState.favorites.length}  favorites'),
-        ),
-        ...appState.favorites.entries.map((entry) {
-          final word = entry.key;
-          final definition = entry.value;
-
-          return ListTile(
-            leading: IconButton(
-              onPressed: () {
-                appState.favorites.remove(word);
-                appState.notifyListeners();
+    return  ListView(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text('You have ${appState.favorites.length}  favorites'),
+          ),
+          ...appState.favorites.entries.map((entry) {
+            final word = entry.key;
+            final definition = entry.value;
+      
+            return ListTile(
+              leading: IconButton(
+                onPressed: () {
+                  appState.favorites.remove(word);
+                  appState.notifyListeners();
+                },
+                icon: Icon(Icons.favorite),
+              ),
+              title: Text(word.toLowerCase()),
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(word),
+                    content: Text(definition),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('close'),
+                      ),
+                    ],
+                  ),
+                );
               },
-              icon: Icon(Icons.favorite),
-            ),
-            title: Text(word.toLowerCase()),
-            onTap: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(word),
-                  content: Text(definition),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('close'),
-                    ),
-                  ],
-                ),
-              );
-            },
-          );
-        }).toList(),
-      ],
+            );
+          }).toList(),
+        ],
+      
     );
   }
 }

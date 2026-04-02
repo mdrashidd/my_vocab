@@ -59,7 +59,7 @@ class _GuessFieldState extends State<GuessField> {
   Widget build(BuildContext context) {
     var message= response;
     if(response=='') {
-      message = 'Hint : character contains ${widget.guess.length}';
+      message = 'Hint: This word has ${widget.guess.length} letters';
     }
     return Padding(
       padding: const EdgeInsets.all(16.0),
