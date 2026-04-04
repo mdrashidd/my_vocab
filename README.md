@@ -102,6 +102,16 @@ lib/
     <li>User can save favorites or move to next word(on moving to next word the max score remains, but the score resets to zero)</li>
   </ol>
 
+  
+<h2>📸 Screenshots</h2>
+<p>
+  <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/ca74350a-c6f4-41f7-8eaf-d70fc4398642" />
+  <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/67027b6c-7257-4dc5-b3ba-5b135e5ce5b3" />
+  <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/c37c0244-ff4d-4e87-9184-03cee95ab00e" />
+  <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/1ad782bd-d0b6-4bb2-8f25-9138ae1eff00" />
+
+</p>
+
   <h2>How to Run the Project</h2>
 
 <h3>Prerequisites</h3>
